@@ -1,6 +1,7 @@
 import { html, LitElement } from 'lit';
 import { PageController } from '@open-cells/page-controller';
 import { customElement } from 'lit/decorators.js';
+import '../../components/counter/counter-main.js';
 
 // @ts-ignore
 @customElement('home-page')
@@ -14,16 +15,15 @@ export class HomePage extends LitElement {
 
   onPageEnter() {
     this.pageController.publish('ch-custom-data', "Hello! I'm a channel lue!");
+    console.log("Hola")
   }
 
+  onPageLeave() {
+    console.log("Saliendo")
+  }
 
   render() {
     return html`
-      <div class="hero">
-        <p class="pretitle">OPEN CELLS BLANK APP</p>
-        <h1>Build something remarkable</h1>
-        <p>A minimal yet powerful scaffold to start your next web application with the Open Cells framework.</p>
-      </div>
       <div class="features">
         <div class="feature">
           <div class="feature-icon">🧩</div>
@@ -46,8 +46,13 @@ export class HomePage extends LitElement {
             <span>Client-side navigation with lazy loading</span>
           </div>
         </div>
-        <button class="btn" @click="${() => this.pageController.navigate('second')}">Continue exploring</button>
-        <button class="btn" @click="${() => this.pageController.navigate('about')}">Sobre nosotros</button>
+        <counter-main></counter-main>
+        <button
+          class="btn"
+          @click="${() => this.pageController.navigate('about')}"
+        >
+          Sobre nosotros
+        </button>
       </div>
     `;
   }

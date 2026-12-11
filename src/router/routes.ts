@@ -24,5 +24,13 @@ export const routes: RouteDefinition[] = [
     action: async () => {
       await import('../pages/about/about-page.js')
     }
+  },
+  {
+    path: '/fetch',
+    name: 'fetch',
+    component: 'fetch-page',
+    action: async () => {
+      await import('../pages/fetch/fetch-page.js')
+    }
   }
 ];
